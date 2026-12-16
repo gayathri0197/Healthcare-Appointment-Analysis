@@ -6,6 +6,8 @@ FROM Appointments;
 /*No_of_Appointments
 12*/
 
+-- Explanation:
+-- There are 12 appointments recorded in this dataset
 
 
 --Q2: What is the average waiting time?
@@ -16,6 +18,8 @@ FROM Appointments;
 /*Average_Waiting_time
 36.25*/
 
+-- Explanation:
+-- Average waiting time for the appointments is 36.25 minutes
 
 --Q3: Which appointments have waiting times above average?
 SELECT * 
@@ -28,10 +32,12 @@ WHERE waitminutes>( SELECT avg(waitminutes) from appointments);
 3	45	Orthopaedics	New	55	Completed	250
 7	41	Orthopaedics	Follow-up	70	Completed	200
 9	73	Cardiology	New	65	No-show	0
-11	61	Orthopaedics	New	45	Cancelled	0**/
+11	61	Orthopaedics	New	45	Cancelled	0*/
 
+-- Explanation:
+/*we know the average waiting time is 36.25 and the appointments which are recorded above the average time,
+belongs to cardiology and orthopaedics department*/
 
-    
 --Q4: Which appointments have costs above average?
 SELECT * 
 FROM Appointments
@@ -45,9 +51,12 @@ WHERE Cost>( SELECT avg(Cost) FROM Appointments);
 6	52	Dermatology	New	20	Completed	140
 7	41	Orthopaedics	Follow-up	70	Completed	200*/
 
+-- Explanation:
+/* analysed and found 5 appointments which have more costs than the average cost*/
+
 
 --Q5: How many appointments fall into each waiting-time category?
-SELECT COUNT(*), CASE 
+SELECT COUNT(*) as No_of_Appointments, CASE 
  WHEN Waitminutes <30 THEN 'SHORT'
  WHEN Waitminutes < 50 THEN 'MEDIUM'
 ELSE 'LONG'
@@ -61,6 +70,8 @@ GROUP BY Wait_Category;
 4	MEDIUM
 5	SHORT*/
 
+-- Explanation:
+/* Created a seperate new column named Wait_category to categorise each appointments based on waiting time*/
 
 --Q6: How many appointments were completed or not completed?
 SELECT COUNT(*) AS No_of_appointments, CASE
@@ -75,7 +86,9 @@ GROUP BY Status_Column
 9	Completed
 3	Not Completed*/
 
-
+-- Explanation:
+/*Made a seperate column to know the status outcome using CASE WHEN*/
+    
 -- Q7: Which departments have appointments with waiting times above 60 minutes?
 SELECT DISTINCT Department
 FROM Appointments
@@ -89,11 +102,14 @@ WHERE Department IN (
 Cardiology
 Orthopaedics*/
 
+-- Explanation:
+/*Using SUB-QUERY, found the department's (cardiology and Orthopaedics) 
+waiting time appointments that are above 1 hour.*/
 
 --Q8: What is the average waiting time for each department?
 SELECT Department, ROUND(Avg(waitminutes),2) AS Avg_Waiting_Time
 FROM Appointments 
-GROUP BY Department
+GROUP BY Department;
 
 -- Result:
 /*Department	Avg_Waiting_Time
@@ -101,3 +117,6 @@ Cardiology	43.33
 Dermatology	25
 GP	21.25
 Orthopaedics	56.67*/
+
+-- Explanation:
+/*Used Average and GROUP BY to find out average waiting time for each departments*/
