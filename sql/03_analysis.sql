@@ -17,7 +17,14 @@ Orthopaedics	Under 30-50
 /*Under 30 to 50 people meet departments like cardiology, Gp and orthopaedics while
 above 50 people spend appointments to dermatalogy department*/
 
+
 -- Q2: Do new patients and follow-up patients have different waiting times and costs?
-SELECT Type, waitminutes, costs
+SELECT count(*) as No_of_appointment,Type,Avg(waitminutes) as Avg_Wait_minutes,Avg(cost) as Avg_cost
 FROM Appointments
 GROUP BY Type;
+
+-- Result:
+/*No_of_appointment	Type	Avg_Wait_minutes	Avg_cost
+5	Follow-up	37	92
+7	new	35.71428571	101.4285714*/
+
