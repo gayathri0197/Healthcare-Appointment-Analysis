@@ -46,7 +46,7 @@ The dataset contains **12 fictional appointments** across 4 departments.
   21.25 minutes for GP and a clinic average of 36.25 minutes.
 - **25% of appointments did not go ahead:** 3 of 12 were cancelled or no-shows. All
   three involved patients aged over 60 and generated no revenue.
-- **Appointment type has little effect on waiting time:** new and follow-up
+- **Appointment type effect on waiting time:** new and follow-up
   appointments differed by only about 1 minute, but new appointments had a higher
   average cost (£101.43 vs £92.00).
 - **Missed appointments lower the average cost:** cancelled and no-show appointments
