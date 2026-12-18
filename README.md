@@ -19,7 +19,6 @@ The clinic manager wants to understand:
 ## Dataset
 
 The dataset contains **12 fictional appointments** across 4 departments.
-**No real patient information is used.**
 
 | Column | Description |
 |---|---|
