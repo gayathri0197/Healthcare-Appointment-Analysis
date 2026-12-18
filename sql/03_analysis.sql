@@ -8,11 +8,11 @@ FROM Appointments
 GROUP BY Department;
 
 -- Result:
-Department	Age_Category
+/*Department	Age_Category
 Cardiology	Under 30-50
 Dermatology	Above 50
 GP	Under 30
-Orthopaedics	Under 30-50
+Orthopaedics	Under 30-50*/
 -- Explanation:
 /*Under 30 to 50 people meet departments like cardiology, Gp and orthopaedics while
 above 50 people spend appointments to dermatalogy department*/
